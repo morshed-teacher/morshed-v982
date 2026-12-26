@@ -2462,7 +2462,7 @@ function certPrevHTML(){
  '</div></div>';
 }
 SC.cert=function(){
- return hero('شهادة التقدير','اعمل شهادة تقدير لتلميذ واطبعها')+'<iframe src="shahada.html?v=982&embed=1&t='+Date.now()+'" title="شهادة التقدير" style="width:100%;height:calc(100vh - 235px);min-height:520px;border:0;display:block;background:#2A4D4A"></iframe>';
+ return hero('شهادة التقدير','اعمل شهادة تقدير لتلميذ واطبعها')+'<iframe src="shahada.html?v=982&embed=1" title="شهادة التقدير" style="width:100%;height:calc(100vh - 235px);min-height:520px;border:0;display:block;background:#2A4D4A"></iframe>';
  var f=function(id,lab,ph,val){return '<label class="cfl"><span>'+lab+'</span><input class="cfin" id="'+id+'" value="'+esc(val||'')+'" placeholder="'+ph+'"></label>';};
  var pho=CERT.ph?'<img src="'+CERT.ph+'" alt="">':'<span class="cphic">'+I.award+'</span>';
  return hero('عمل شهادة تقدير','صمّم شهادة لتلميذ باسمه وصورته ومادته')+wrapOpen+
@@ -3014,7 +3014,7 @@ document.addEventListener('click',function(e){
   var n=gl.getAttribute('data-go');
   var sh3=document.getElementById('msheet');if(sh3)sh3.classList.remove('on');
   if(n==='stage'){stack=[{n:'stage'}];NAV=-1;render();}
-  else if(n==='cert'){location.href='shahada.html?t='+Date.now();}
+  else if(n==='cert'){location.href='shahada.html';}
   else if(n)go(n);
   return;
  }

@@ -1,6 +1,6 @@
 /* مرشد المعلم — service worker
    يخزّن التطبيق على التليفون أول مرة يفتح بالنت، وبعد كده يفتح أوفلاين. */
-var CACHE = 'morshed-v982-r2';
+var CACHE = 'morshed-v982';
 var ASSETS = [
   './',
   './index.html',
@@ -64,8 +64,6 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return;
   /* ملفات الكتب الكبيرة: من الشبكة مباشرة، من غير كاش */
   if (url.pathname.indexOf('/books/') !== -1) return;
-  /* شاشة الشهادة اتشالت: ممنوع تتخزن في الكاش بأي شكل */
-  if (url.pathname.indexOf('shahada') !== -1) return;
 
   e.respondWith((async function () {
     var cache = await caches.open(CACHE);
