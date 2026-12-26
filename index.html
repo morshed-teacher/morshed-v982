@@ -2461,8 +2461,23 @@ function certPrevHTML(){
   '</div>'+
  '</div></div>';
 }
-SC.cert=function(){ return SC.sections(); };
-
+SC.cert=function(){
+ return hero('شهادة التقدير','اعمل شهادة تقدير لتلميذ واطبعها')+'<iframe src="shahada.html?v=982&embed=1&t='+Date.now()+'" title="شهادة التقدير" style="width:100%;height:calc(100vh - 235px);min-height:520px;border:0;display:block;background:#2A4D4A"></iframe>';
+ var f=function(id,lab,ph,val){return '<label class="cfl"><span>'+lab+'</span><input class="cfin" id="'+id+'" value="'+esc(val||'')+'" placeholder="'+ph+'"></label>';};
+ var pho=CERT.ph?'<img src="'+CERT.ph+'" alt="">':'<span class="cphic">'+I.award+'</span>';
+ return hero('عمل شهادة تقدير','صمّم شهادة لتلميذ باسمه وصورته ومادته')+wrapOpen+
+  '<div class="certform">'+
+   '<div class="cphrow"><div class="cphav">'+pho+'</div><div class="cphtx"><b>صورة التلميذ</b><i>اختيارية — تظهر في الشهادة</i><label class="cphbtn">اختر صورة<input type="file" accept="image/*" data-certph="1" hidden></label></div></div>'+
+   f('cNm','اسم التلميذ','اكتب اسم التلميذ',CERT.nm)+
+   f('cSubj','المادة','مثال: اللغة العربية',CERT.subj)+
+   f('cCls','الصف / الفصل','مثال: الرابع / ٤',CERT.cls)+
+   f('cOcc','المناسبة','مثال: الترم الأول',CERT.occ)+
+   f('cDt','التاريخ','مثال: ٢٣ / ١٢ / ٢٠٢٦',CERT.dt).replace('class="cfin"','class="cfin" dir="ltr" style="text-align:right"')+
+   '<button class="cbtn" data-certprev="1">معاينة الشهادة</button>'+
+  '</div>'+
+  certPrevHTML()+
+  wrapClose;
+};
 SC.radio=function(){
  return hero('الإذاعة المدرسية','قسم اللغة العربية')+wrapOpen+
  '<div class="card" style="flex-direction:column;justify-content:center;text-align:center;gap:10px;min-height:150px;cursor:default"><div style="color:#3F6E72;width:34px;height:34px">'+I.mic+'</div><div class="name" style="justify-content:center">'+L('لسه فاضية','Empty for now')+'</div><div class="meta">'+L('نحط محتواها مع بعض','We will fill it together')+'</div></div>'+
@@ -2698,10 +2713,11 @@ SC.sections=function(){
  return '<div class="shead">'+hero(isEng()?EN_SUB:s.n,subline())+
  '</div>'+wrapOpen+
  (function(){
+  var cc=card({t:L('عمل شهادة تقدير','Make a Certificate'),s:L('شهادة تقدير جاهزة للطالب','A ready-made student certificate'),icon:I.award,attrs:' data-go="cert"'});
   var pkt=null;
   var rows=_SECS().filter(function(x){if(x.k==='packet'){pkt=x;return false;}return true;}).map(function(x){
    var c=card({t:L(x.n,x.e),icon:I[x.ic],attrs:' data-go="'+x.k+'"'});
-   return c;
+   return (ALLV&&x.k==='radio')?(cc+c):c;
   }).join('');
   return rows+
    card({t:L('الإجازات والعطلات الرسمية','Official Holidays'),s:L('العام الدراسي ٢٠٢٦ / ٢٠٢٧','Academic Year 2027 / 2028'),icon:I.calStar,attrs:' data-go="holidays"'})+
@@ -2925,6 +2941,7 @@ function renderTabs(cur){
   '<div class="mshandle"></div>'+
   '<div class="msh"><b>'+T('المزيد','More')+'</b><i>'+T('كل أدوات المعلم المشتركة','All shared teacher tools')+'</i></div>'+
   '<div class="mslist">'+
+   '<button class="msrow" data-go="cert"><span class="msic">'+I.award+'</span><span class="mslb">'+T('شهادة تقدير','Certificate')+'</span><span class="msgo">'+I.chevL+'</span></button>'+
    '<button class="msrow" data-go="radio"><span class="msic">'+I.spk+'</span><span class="mslb">الإذاعة المدرسية</span><span class="msgo">'+I.chevL+'</span></button>'+
    '<button class="msrow" data-go="holidays"><span class="msic">'+I.calStar+'</span><span class="mslb">'+T('الإجازات والعطلات الرسمية','Official holidays')+'</span><span class="msgo">'+I.chevL+'</span></button>'+
    '<button class="msrow" data-go="packet"><span class="msic">'+I.doc+'</span><span class="mslb">'+T('ملزمة المرشد','Morshed booklet')+'</span><span class="msgo">'+I.chevL+'</span></button>'+
@@ -2997,6 +3014,7 @@ document.addEventListener('click',function(e){
   var n=gl.getAttribute('data-go');
   var sh3=document.getElementById('msheet');if(sh3)sh3.classList.remove('on');
   if(n==='stage'){stack=[{n:'stage'}];NAV=-1;render();}
+  else if(n==='cert'){location.href='shahada.html?t='+Date.now();}
   else if(n)go(n);
   return;
  }
@@ -3529,7 +3547,7 @@ function sheet(msg){
   d.innerHTML='<div style="background:#fff;width:100%;border-radius:26px 26px 0 0;padding:22px 20px 28px;font-family:inherit;direction:rtl;text-align:center">'+
    '<div style="width:44px;height:5px;border-radius:3px;background:#DCF3F1;margin:0 auto 16px"></div>'+
    '<div style="font-size:19px;font-weight:700;color:#1F3F3C;margin-bottom:8px">'+(msg||T('المحتوى ده للمشتركين','This content is for subscribers'))+'</div>'+
-   '<div style="font-size:14px;color:#7A8A8E;line-height:1.7;margin-bottom:18px">'+T('اشترك في الترم وافتح التحضير والملازم والتقييمات','Subscribe for the term to open prep, booklets and assessments')+'</div>'+
+   '<div style="font-size:14px;color:#7A8A8E;line-height:1.7;margin-bottom:18px">'+T('اشترك في الترم وافتح التحضير والملازم والتقييمات<br>وشهادة التقدير','Subscribe for the term to open prep, booklets and assessments<br>and the certificate')+'</div>'+
    '<button id="goSub" style="width:100%;border:0;background:linear-gradient(135deg,#22A89B,#3FD4C5);color:#fff;border-radius:16px;padding:16px;font-family:inherit;font-size:18px;font-weight:700">'+T('اشترك في الترم','Subscribe for the term')+'</button>'+
    '<button id="noSub" style="width:100%;border:0;background:transparent;color:#9A8B92;border-radius:16px;padding:14px;font-family:inherit;font-size:15px;font-weight:500;margin-top:6px">'+T('بعدين','Later')+'</button>'+
   '</div>';
