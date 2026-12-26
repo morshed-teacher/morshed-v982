@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>مرشد المعلم — رفع المحتوى</title>
+<style>
+@font-face{font-family:'TajawalApp';src:url('fonts/tajawal-300.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'TajawalApp';src:url('fonts/tajawal-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'TajawalApp';src:url('fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'TajawalApp',system-ui,sans-serif;background:#F2F8F7;color:#123;min-height:100vh}
+.top{background:linear-gradient(135deg,#00A99D,#00867c);padding:22px 18px 26px;color:#fff;border-radius:0 0 24px 24px}
+.top .back{font-size:20px;opacity:.9;margin-bottom:10px}
+.top h1{font-size:22px;font-weight:700}
+.top p{font-size:13px;opacity:.85;margin-top:4px;font-weight:300}
+.wrap{padding:16px 16px 30px}
+.lbl{font-size:13.5px;font-weight:700;color:#0b3b38;margin:16px 0 8px}
+.lbl:first-child{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #D7E6E4;border-radius:999px;padding:9px 15px;font-size:13.5px;color:#3D5A57;background:#fff;font-family:inherit;cursor:pointer}
+.chip.on{background:#E7F7F5;border-color:#00A99D;color:#00867C;font-weight:700}
+.drop{border:2px dashed #9FD9D3;border-radius:18px;background:#F7FCFB;padding:26px 16px;text-align:center;margin-top:16px;cursor:pointer}
+.drop .ic{width:46px;height:46px;border-radius:50%;background:#E7F7F5;color:#00867C;font-size:22px;line-height:46px;margin:0 auto 10px}
+.drop .t1{font-size:15px;font-weight:700;color:#00867C}
+.drop .t2{font-size:12.5px;color:#8B9AA0;margin-top:5px}
+.file{display:flex;align-items:center;gap:10px;border:1.5px solid #E6EFEE;border-radius:14px;padding:11px 13px;margin-top:10px;background:#fff}
+.file .badge{width:38px;height:38px;border-radius:10px;background:#E7F7F5;color:#00867C;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
+.file .nm{font-size:13.5px;color:#22383A;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file .sz{font-size:11.5px;color:#96A5AA;margin-top:2px}
+.file .x{color:#C0CDD0;font-size:17px;padding:4px 6px;cursor:pointer;margin-right:auto}
+.bar{height:7px;border-radius:99px;background:#E6EFEE;margin-top:12px;overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:0;background:#00A99D;border-radius:99px;transition:width .3s}
+.btn{display:block;width:100%;text-align:center;background:#00A99D;color:#fff;border:none;border-radius:14px;padding:15px;font-size:15.5px;font-weight:700;font-family:inherit;margin-top:18px;cursor:pointer}
+.btn:disabled{opacity:.45}
+.btn2{display:block;width:100%;text-align:center;background:#fff;color:#00867C;border:1.5px solid #00A99D;border-radius:14px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;margin-top:10px;cursor:pointer}
+.note{font-size:12px;color:#8B9AA0;text-align:center;margin-top:14px;line-height:1.6}
+.done{background:#E7F7F5;border:1.5px solid #00A99D;color:#00867C;border-radius:14px;padding:13px;text-align:center;font-size:14px;font-weight:700;margin-top:14px;display:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="back">‹</div>
+  <h1>رفع المحتوى</h1>
+  <p>ارفع الكتب والتحضير بنفسك</p>
+</div>
+<div class="wrap">
+  <div class="lbl">نوع المحتوى</div>
+  <div class="chips" id="types">
+    <button class="chip on">كتب الوزارة</button>
+    <button class="chip">التحضير</button>
+    <button class="chip">الملزمة</button>
+    <button class="chip">صور</button>
+  </div>
+
+  <div class="lbl">الصف</div>
+  <div class="chips" id="grades">
+    <button class="chip on">رابعة</button>
+    <button class="chip">خامسة</button>
+    <button class="chip">سادسة</button>
+  </div>
+
+  <div class="lbl">المادة والترم</div>
+  <div class="chips" id="meta">
+    <button class="chip on">عربي</button>
+    <button class="chip on">الترم الأول</button>
+  </div>
+
+  <div class="drop" id="drop">
+    <div class="ic">↑</div>
+    <div class="t1">اختار الملف من التليفون</div>
+    <div class="t2">PDF أو صورة — أقصى حجم ٥٠ ميجا</div>
+  </div>
+  <input type="file" id="inp" accept=".pdf,image/*" hidden>
+
+  <div id="list"></div>
+  <div class="bar" id="bar"><i id="fill"></i></div>
+  <button class="btn" id="up" disabled>ارفع الملف</button>
+  <div class="done" id="done">تم الرفع</div>
+  <button class="btn2">الملفات المرفوعة</button>
+  <div class="note">الملف بيظهر للمعلمين بعد الرفع على طول</div>
+</div>
+<script>
+function chipGroup(id){var g=document.getElementById(id);g.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;if(id==='meta'){b.classList.toggle('on');}else{[...g.children].forEach(function(c){c.classList.remove('on')});b.classList.add('on');}});}
+['types','grades','meta'].forEach(chipGroup);
+var inp=document.getElementById('inp'),drop=document.getElementById('drop'),list=document.getElementById('list'),
+    up=document.getElementById('up'),bar=document.getElementById('bar'),fill=document.getElementById('fill'),done=document.getElementById('done');
+drop.onclick=function(){inp.click()};
+inp.onchange=function(){var f=inp.files[0];if(!f)return;done.style.display='none';bar.style.display='none';fill.style.width='0';
+  var ext=(f.name.split('.').pop()||'').toUpperCase().slice(0,4);
+  var kb=f.size/1024, sz=kb>1024?(kb/1024).toFixed(1)+' ميجا':Math.round(kb)+' كيلو';
+  list.innerHTML='<div class="file"><div class="badge">'+ext+'</div><div style="flex:1;min-width:0"><div class="nm">'+f.name+'</div><div class="sz">'+sz+'</div></div><div class="x">✕</div></div>';
+  list.querySelector('.x').onclick=function(){list.innerHTML='';up.disabled=true;inp.value='';};
+  up.disabled=false;};
+up.onclick=function(){bar.style.display='block';up.disabled=true;var p=0;
+  var t=setInterval(function(){p+=12;fill.style.width=Math.min(p,100)+'%';if(p>=100){clearInterval(t);done.style.display='block';up.disabled=false;}},160);};
+</script>
+</body>
+</html>

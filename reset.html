@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحديث مرشد المعلم</title>
+<style>html,body{margin:0;height:100%;background:#00B9AB;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+div{padding:24px;font-size:18px;line-height:1.8}</style></head>
+<body><div id="m">جاري تجهيز التطبيق…<br>ثانية واحدة</div>
+<script>
+(async function(){
+  try{
+    if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
+      var rs = await navigator.serviceWorker.getRegistrations();
+      for(var i=0;i<rs.length;i++){ try{ await rs[i].unregister(); }catch(e){} }
+    }
+    if(window.caches && caches.keys){
+      var ks = await caches.keys();
+      for(var j=0;j<ks.length;j++){ try{ await caches.delete(ks[j]); }catch(e){} }
+    }
+    try{ localStorage.clear(); }catch(e){}
+    try{ sessionStorage.clear(); }catch(e){}
+  }catch(e){}
+  document.getElementById('m').innerHTML='تم ✅<br>ادخل برقمك وكلمة السر';
+  setTimeout(function(){ location.replace('account.html?next=app&t=' + Date.now()); }, 900);
+})();
+</script></body></html>

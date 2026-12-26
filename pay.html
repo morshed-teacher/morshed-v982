@@ -1,0 +1,434 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<script>/* pay-fresh-guard */
+try{if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}}catch(e){}
+</script>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00A99D">
+<title>مرشد المعلم — حسابي</title>
+<style>
+@font-face{font-family:'TajawalApp';src:url('fonts/tajawal-300.woff2') format('woff2');font-weight:300}
+@font-face{font-family:'TajawalApp';src:url('fonts/tajawal-500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'TajawalApp';src:url('fonts/tajawal-700.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'BalooApp';src:url('fonts/baloo-bhaijaan-2.woff2') format('woff2');font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'TajawalApp',sans-serif;background:#F2FBFA;color:#1F3F3C;min-height:100vh;padding-bottom:30px}
+.hdr{background:linear-gradient(135deg,#00A99D 0%,#2FBFB1 55%,#68E6D9 100%);border-radius:0 0 34px 34px;padding:24px 22px 28px;color:#fff;position:relative;overflow:hidden}
+.hdr:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.06);top:-120px;right:-60px}
+.brand{font-family:'BalooApp','TajawalApp';font-size:30px;position:relative;z-index:2}
+.sub{font-size:14px;font-weight:500;opacity:.85;margin-top:4px;position:relative;z-index:2}
+.wrap{padding:18px 16px 0;max-width:520px;margin:0 auto}
+.card{background:#fff;border-radius:22px;box-shadow:0 6px 22px rgba(0,169,157,.07);padding:18px;margin-bottom:14px}
+.lbl{font-size:14px;font-weight:700;margin:0 4px 7px;display:block}
+input{width:100%;font-family:inherit;font-size:17px;padding:14px 15px;border-radius:15px;border:1.5px solid #E6F6F4;background:#F2FBFA;color:#1F3F3C;outline:none}
+input:focus{border-color:#3FD4C5;background:#fff}
+.btn{display:block;width:100%;border:0;background:linear-gradient(135deg,#00A99D,#3FD4C5);color:#fff;border-radius:16px;padding:16px;font-family:inherit;font-size:18px;font-weight:700;margin-top:14px;box-shadow:0 8px 20px rgba(0,169,157,.25)}
+.btn.sec{background:#fff;color:#00A99D;border:1.5px solid #DCF3F1;box-shadow:none}
+.btn.mini{padding:10px;font-size:14px;margin:0;border-radius:12px;width:auto;display:inline-block}
+.lnks{display:flex;justify-content:space-between;margin-top:16px;font-size:14px;font-weight:500;color:#00A99D}
+.lnks span{cursor:pointer}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEFAF9}
+.row:last-child{border:0;padding-bottom:0}
+.ic{width:42px;height:42px;border-radius:14px;background:#E9FBFA;display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 42px}
+.it{font-size:15px;font-weight:700}
+.is{font-size:12px;color:#9A8B92;font-weight:500;margin-top:2px}
+.tag{font-size:11px;font-weight:700;border-radius:9px;padding:4px 8px;margin-right:auto}
+.ok{color:#1E7A4B;background:#F0FBF4}.no{color:#B03A2E;background:#FDF0EE}
+.ban{background:linear-gradient(135deg,#00A99D,#3FD4C5);border-radius:22px;padding:20px;color:#fff;text-align:center;box-shadow:0 10px 24px rgba(0,169,157,.25);margin-bottom:14px}
+.ban .h{font-size:18px;font-weight:700;margin-bottom:6px}
+.ban .p{font-size:13px;opacity:.92;font-weight:500;line-height:1.6}
+.ban .b{background:#fff;color:#00A99D;border-radius:14px;padding:12px;font-size:16px;font-weight:700;margin-top:14px;cursor:pointer}
+.stats{display:flex;gap:9px;margin-bottom:14px}
+.st{flex:1;background:#fff;border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 5px 16px rgba(0,169,157,.07)}
+.st .n{font-size:22px;font-weight:700;color:#00A99D;font-family:'BalooApp','TajawalApp'}
+.st .l{font-size:11px;color:#7A8A8E;font-weight:500;margin-top:2px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;overflow:auto}
+.tb{padding:9px 15px;border-radius:13px;font-size:13px;font-weight:700;background:#fff;color:#00A99D;white-space:nowrap;cursor:pointer}
+.tb.on{background:#00A99D;color:#fff}
+.code{font-family:monospace;font-size:16px;letter-spacing:2px;background:#E9FBFA;border-radius:10px;padding:6px 10px;color:#00A99D;font-weight:700;display:inline-block;margin:0 0 6px 4px}
+.hide{display:none!important}
+.note{font-size:12px;color:#9A8B92;font-weight:500;line-height:1.6;margin-top:10px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;color:#00A99D;font-weight:700}
+.hrow{display:flex;align-items:center;gap:12px;position:relative;z-index:2}
+.err{color:#B03A2E;font-size:13px;font-weight:700;margin-top:10px;text-align:center}
+.good{color:#1E7A4B;font-size:13px;font-weight:700;margin-top:10px;text-align:center}
+.tiny{font-size:11px;color:#A9C4C1;text-align:center;margin-top:14px}
+.spin{text-align:center;padding:30px;color:#9A8B92;font-weight:500}
+</style></head><body>
+<div id="app"><div class="spin">لحظة…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var URL_='https://uiufzbuwqdhmfpjizawl.supabase.co';
+var KEY='sb_publishable_6du9X6_wwgZVbXuJs7Lizg_QibLJIJH';
+var sb=supabase.createClient(URL_,KEY);
+var S={sub:null,admin:false,me:null};
+var IC={
+cal:'<svg viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+open:'<svg viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.5 4 4.5v14c4.5 0 6.5.5 8 2 1.5-1.5 3.5-2 8-2v-14c-4.5 0-6.5.5-8 2z"/><path d="M12 6.5v14"/></svg>',
+file:'<svg viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h4"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/></svg>',
+chart:'<svg viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'};
+function ic(n){return '<span style="display:block;width:21px;height:21px">'+IC[n]+'</span>'}
+
+function ar(n){return String(n).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]})}
+function fmt(d){if(!d)return '—';var t=new Date(d);var m=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];return ar(t.getDate())+' '+m[t.getMonth()]+' '+ar(t.getFullYear())}
+function normNum(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660)}).replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x06F0)}).replace(/\D/g,'')}
+function emailFor(p){return normNum(p).replace(/^0/,'20')+'@teachers.morshed.app'}
+function h(x){document.getElementById('app').innerHTML=x}
+var MSG={code_used:'الكود ده مستخدم قبل كده',pending_proof_exists:'فيه صورة تحويل مستنية المراجعة بالفعل',bad_file_path:'الصورة مش مظبوطة، جرب تاني',method_required:'اختار طريقة الدفع',no_teacher_profile:'الحساب مش مكتمل، سجل من الأول',already_reviewed:'اتشاف قبل كده',proof_not_found:'الطلب مش موجود',code_not_found:'الكود مش موجود',phone_taken:'الرقم ده مسجل قبل كده',not_admin:'مش مسموح',invalid_credentials:'الرقم أو كلمة السر غلط',user_already_exists:'الرقم ده مسجل قبل كده'};
+function m(e){var s=(e&&(e.message||e.error_description||e.error))||'';for(var k in MSG){if(s.indexOf(k)>=0)return MSG[k]}return 'حصل خطأ، جرب تاني'}
+
+async function boot(){
+  if(/[?&]preview=1/.test(location.search)){S.preview=true;return screenSub();}
+  var r=await sb.auth.getSession();
+  var s=r.data&&r.data.session;
+  if(!s)return screenLogin();
+  S.me=s.user;
+  await loadState();
+  go();
+}
+async function loadState(){
+  var a=await sb.rpc('am_i_admin');S.admin=!!(a.data);
+  var q=await sb.rpc('my_subscription');
+  S.sub=q.data||null;
+}
+function go(){var g=(location.search.match(/[?&]go=([a-z]+)/)||[])[1]; if(g==='sub'&&!(S.sub&&S.sub.active))return screenSub(); if(S.admin)return screenAdmin(); return screenHome();}
+
+function screenLogin(err){
+  h('<div class="hdr" style="text-align:center;padding:36px 22px 32px"><div class="brand">مرشد المعلم</div><div class="sub">دخول المعلم</div></div>'+
+  '<div class="wrap"><div class="card">'+
+  '<label class="lbl">رقم الموبايل</label><input id="ph" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr">'+
+  '<label class="lbl" style="margin-top:14px">كلمة السر</label><input id="pw" type="password" placeholder="••••••••">'+
+  (err?'<div class="err">'+err+'</div>':'')+
+  '<button class="btn" onclick="doLogin()">دخول</button>'+
+  '<div class="lnks"><span onclick="screenSignup()">أول مرة؟ اعمل حساب</span><span onclick="screenHelp()">نسيت كلمة السر؟</span></div>'+
+  '</div></div>');
+}
+async function doLogin(){
+  var p=document.getElementById('ph').value,w=document.getElementById('pw').value;
+  if(normNum(p).length<11||!w)return screenLogin('اكتب رقم صحيح وكلمة السر');
+  h('<div class="spin">بيدخل…</div>');
+  var r=await sb.auth.signInWithPassword({email:emailFor(p),password:w});
+  if(r.error)return screenLogin(m(r.error));
+  S.me=r.data.user;await loadState();go();
+}
+function screenSignup(){
+  h('<div class="hdr" style="padding:24px 22px 26px"><div class="brand" style="font-size:24px">حساب جديد</div><div class="sub">دقيقة واحدة</div></div>'+
+  '<div class="wrap"><div class="card">'+
+  '<label class="lbl">الاسم</label><input id="nm" placeholder="اسمك زي ما تحب يظهر">'+
+  '<label class="lbl" style="margin-top:14px">رقم الموبايل</label><input id="ph" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr">'+
+  '<label class="lbl" style="margin-top:14px">كلمة السر</label><input id="pw" type="password" placeholder="٦ حروف أو أرقام على الأقل">'+
+  '<div id="em"></div>'+
+  '<button class="btn" onclick="doSignup()">اعمل الحساب</button>'+
+  '<button class="btn sec" onclick="screenLogin()">رجوع للدخول</button>'+
+  '</div></div>');
+}
+async function doSignup(){
+  var n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value,w=document.getElementById('pw').value,em=document.getElementById('em');
+  if(!n)return em.innerHTML='<div class="err">اكتب الاسم</div>';
+  if(normNum(p).length<11)return em.innerHTML='<div class="err">رقم الموبايل مش مظبوط</div>';
+  if(w.length<6)return em.innerHTML='<div class="err">كلمة السر ٦ حروف على الأقل</div>';
+  em.innerHTML='';
+  h('<div class="spin">بنسجل…</div>');
+  var r=await sb.auth.signUp({email:emailFor(p),password:w,options:{data:{phone:p,full_name:n}}});
+  if(r.error)return screenSignup0(m(r.error));
+  if(!r.data.session){var s=await sb.auth.signInWithPassword({email:emailFor(p),password:w});if(s.error)return screenLogin(m(s.error))}
+  S.me=r.data.user;await loadState();go();
+}
+function screenSignup0(err){screenSignup();setTimeout(function(){var e=document.getElementById('em');if(e)e.innerHTML='<div class="err">'+err+'</div>'},0)}
+function screenHelp(){
+  h('<div class="hdr" style="padding:24px 22px 26px"><div class="brand" style="font-size:24px">نسيت كلمة السر</div></div>'+
+  '<div class="wrap"><div class="card"><div style="font-size:15px;line-height:1.9">كلّم الدعم الفني من داخل التطبيق، وهو يعملك كلمة سر جديدة ويديهالك.</div>'+
+  '<button class="btn" onclick="screenLogin()">رجوع</button></div></div>');
+}
+function screenHome(){
+  var on=!!(S.sub&&S.sub.active);
+  var items=[['cal','توزيعة المنهج',1],['open','كتب الوزارة',1],['file','التحضير',0],['book','ملزمة المرشد',0],['chart','التقييم الأسبوعي',0]];
+  var rows=items.map(function(i){
+    var open=(i[2]===1)||on;
+    return '<div class="row"><div class="ic">'+ic(i[0])+'</div><div><div class="it">'+i[1]+'</div><div class="is">'+(i[2]===1?'مفتوح للكل':(on?'مفتوح ليك':'للمشتركين'))+'</div></div><div class="tag '+(open?'ok':'no')+'">'+(open?'مفتوح':'مقفول')+'</div></div>';
+  }).join('');
+  var nm=(S.me&&S.me.user_metadata&&S.me.user_metadata.full_name)||'أهلاً';
+  var ph=(S.me&&S.me.user_metadata&&S.me.user_metadata.phone)||'';
+  var ban=on
+   ?'<div class="ban"><div class="h">اشتراكك شغال</div><div class="p">'+(S.sub.term?S.sub.term+'<br>':'')+'بينتهي '+fmt(S.sub.expires_at)+'</div></div>'
+   :'<div class="ban"><div class="h">افتح محتوى الترم كله</div><div class="p">التحضير والملازم والتقييمات<br>دفعة واحدة على الترم</div><div class="b" onclick="screenSub()">اشترك في الترم</div></div>';
+  h('<div class="hdr"><div class="hrow"><div class="avatar">'+nm.trim().charAt(0)+'</div><div><div style="font-size:19px;font-weight:700">'+nm+'</div><div class="sub" style="margin-top:2px" dir="ltr">'+ph+'</div></div></div></div>'+
+  '<div class="wrap"><div class="card"><div style="font-size:16px;font-weight:700;margin-bottom:6px">محتوى الترم</div>'+rows+'</div>'+ban+
+  '<button class="btn sec" onclick="screenName()">تعديل الاسم</button>'+
+  '<button class="btn sec" style="margin-top:10px" onclick="screenPw()">تغيير كلمة السر</button>'+
+  '<button class="btn sec" style="margin-top:10px" onclick="logout()">خروج</button></div>');
+}
+var PRICE='150';
+var WA='201118713975';
+var PAY=[
+ {k:'vf',n:'فودافون كاش',d:'01025943077',ic:'ف',c:'#E60000'},
+ {k:'et',n:'WE كاش',d:'01000000001',ic:'ا',c:'#2E9389'},
+ {k:'ea',n:'اتصالات كاش',d:'01100000001',ic:'ا',c:'#E60000'},
+ {k:'or',n:'أورنج كاش',d:'01200000001',ic:'أ',c:'#FF7900'},
+ {k:'ip',n:'إنستاباي',d:'01025943077',ic:'إ',c:'#2D9187'},
+ {k:'ep',n:'إيزي باي',d:'01025943077',ic:'ي',c:'#0F4C81'}
+];
+var PICK=null, FILE=null, PROOFS=[];
+function screenSub(){
+  var rows=PAY.map(function(p,i){
+    var on=i===PICK;
+    var solo=(i===PAY.length-1 && PAY.length%2===1);
+    return '<div onclick="pickPay('+i+')" style="'+(solo?'grid-column:1 / -1;justify-self:center;width:calc(50% - 6px);':'')+'display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:16px;cursor:pointer;background:'+(on?'#F0FCFB':'#fff')+';border:1.4px solid '+(on?'#3FD4C5':'#CCF3EF')+'">'+
+    '<img src="logos/'+p.k+'.jpg" alt="'+p.n+'" style="width:46px;height:46px;border-radius:14px;object-fit:cover;box-shadow:0 3px 9px rgba(0,0,0,.13);display:block">'+
+    '<div style="font-size:12.5px;font-weight:500;text-align:center;line-height:1.25;color:#1B3331">'+p.n+'</div>'+
+    '</div>';
+  }).join('');
+  var st=[['اختر وسيلة الدفع المناسبة لك'],['انسخ الرقم'],['حوّل المبلغ وابعت لقطة الشاشة']].map(function(t){
+    return '<div style="display:flex;align-items:center;gap:9px;padding:4px 0">'+
+      '<span style="width:5px;height:5px;border-radius:50%;background:#9BE0D9;flex:0 0 auto"></span>'+
+      '<span style="font-size:13px;font-weight:300;color:#62807D;line-height:1.55">'+t[0]+'</span></div>';
+  }).join('');
+  var sup='<a href="https://morshed-teacher.surge.sh/index.html?go=dm&who=%D9%81%D8%B1%D9%8A%D9%82%20%D8%AF%D8%B9%D9%85%20%D9%85%D8%B1%D8%B4%D8%AF%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#7E9A97;font-size:12px;font-weight:500">'+
+    '<span style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#E9FBFA"><svg viewBox="0 0 24 24" fill="none" stroke="#40FAE7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><circle cx="12" cy="12" r="9.5"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.7 2.1c-.7.4-1.2.9-1.2 1.7"/><path d="M12 16.7v.2"/></svg></span>'+
+    'لمشكلات الدفع <span style="color:#40FAE7;text-decoration:underline;text-underline-offset:3px">راسلنا</span>'+
+    '<img src="icons/nav-msg.png" alt="" style="width:20px;height:20px;border-radius:50%;display:block"></a>';
+  h('<div class="hdr" style="padding:24px 22px 26px"><button onclick="payBack()" aria-label="رجوع" style="position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9;box-shadow:0 4px 12px rgba(0,0,0,.18)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#00A99D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div class="brand" style="font-size:24px;position:relative;z-index:2;padding-right:56px">الاشتراك في الترم</div><div class="sub" style="position:relative;z-index:2;padding-right:56px">دفعة واحدة — ترم كامل</div></div>'+
+  '<div class="wrap">'+
+  '<div style="background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 2px 12px rgba(0,169,157,.05)">'+st+'</div>'+
+  '<div style="background:#fff;border-radius:22px;padding:14px;margin-top:14px;box-shadow:0 2px 12px rgba(0,169,157,.05)">'+
+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+rows+'</div>'+
+  '</div>'+
+  '<div style="text-align:center;margin-top:52px;padding-top:20px;border-top:1px solid #E7F8F6">'+sup+'</div>'+
+  '</div>');
+}
+function payBack(){if(S.preview){location.href='index.html';return;}go();}
+function pickPay(i){PICK=i;FILE=null;screenPay();}
+function screenPay(){
+  var nm=(S.me&&S.me.user_metadata&&S.me.user_metadata.full_name)||'';
+  var ph=(S.me&&S.me.user_metadata&&S.me.user_metadata.phone)||'';
+  var p=PAY[PICK]||PAY[0];
+  var hasNum=(p.d&&p.d!=='—');
+  var msg='السلام عليكم، أنا '+nm+'، رقمي '+ph+'. حوّلت اشتراك الترم عن طريق '+p.n+(hasNum?' على الرقم '+p.d:'')+'، ودي صورة التحويل.';
+  var wa='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  var cam='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>';
+  var cp='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>';
+  var html=`<div style="background:#F5FAF9;min-height:100vh">
+<div style="background:#fff;border-bottom:1px solid #E9F2F1;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5">
+<div onclick="screenSub()" style="width:34px;height:34px;border-radius:10px;background:#EFF8F7;display:flex;align-items:center;justify-content:center;font-size:19px;color:#00A99D;cursor:pointer">›</div>
+<div style="flex:1;text-align:center;font-size:18px;font-weight:700;color:#1B3331">تحويل الاشتراك</div><div style="width:34px"></div></div>
+<div style="padding:14px">
+<div style="background:#fff;border-radius:20px;padding:18px 16px;box-shadow:0 4px 16px rgba(58,26,80,.07)">
+<div style="display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #EBF6F5">
+<img src="logos/${p.k}.jpg" alt="${p.n}" style="width:48px;height:48px;border-radius:14px;object-fit:cover;display:block">
+<div style="flex:1"><div style="font-size:15px;font-weight:700;color:${p.c}">${p.n}</div><div style="font-size:12.5px;color:#8CACA9;margin-top:2px">اشتراك ترم كامل</div></div>
+<div style="font-size:26px;font-weight:700;color:#1E9E5B">${ar(PRICE)} <span style="font-size:14px">جنيه</span></div></div>
+<div style="text-align:center;margin-top:14px">
+<div style="font-size:12.5px;color:#8CACA9">حوّل المبلغ على الرقم</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px">
+<div id="payno" style="font-size:26px;font-weight:700;color:#1B3331;letter-spacing:1px" dir="ltr">${hasNum?p.d:'—'}</div>
+${hasNum?`<button onclick="copyNo()" aria-label="نسخ" style="border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;padding:2px 4px">${cp}<span style="font-size:10.5px;font-weight:700;color:#00A99D;line-height:1">نسخ</span></button>`:''}
+</div>
+<div id="cpmsg" style="font-size:12px;color:#1E7A4B;height:15px;margin-top:2px">${hasNum?'':'الرقم لسه مش متسجل'}</div>
+</div>
+<label class="lbl">الرقم اللي حوّلت منه</label><input id="snd" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx" dir="ltr">
+<input id="pf" type="file" accept="image/*" capture="environment" style="display:none" onchange="pickFile(this)">
+<div onclick="document.getElementById('pf').click()" id="pfbox" style="border:1.6px dashed #CBE2E0;border-radius:16px;width:134px;height:134px;margin:16px auto 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;background:#FAFEFE;overflow:hidden">
+<div style="display:flex;align-items:center;gap:2px">${cam}<span style="font-size:17px;font-weight:700;color:#00A99D;line-height:1">+</span></div>
+<div id="pflb" style="font-size:12px;font-weight:700;color:#2C6B65;text-align:center;line-height:1.3">أرفق صورة</div></div>
+<div id="cdm"></div>
+<button class="btn" onclick="sendProof()">تأكيد</button>
+
+</div></div></div>`;
+  h(html);
+}
+function pickFile(el){
+  var f=el.files&&el.files[0]; if(!f)return;
+  FILE=f;
+  var lb=document.getElementById('pflb');
+  if(lb){lb.innerHTML='تم اختيار الصورة ✓ <span style="font-weight:500;font-size:12px;color:#7A8A8E">'+Math.round(f.size/1024)+' كيلو</span>';}
+  var ct=document.getElementById('ctatx'); if(ct){ct.textContent='ابعت الصورة';}
+  var box=document.getElementById('pfbox'); if(box){box.style.borderColor='#25D366';box.style.background='#F3FBF6';}
+}
+async function sendProof(){
+  if(S.preview){alert('دي معاينة لشاشة الدفع. سجّل حسابك الأول عشان تبعت صورة التحويل.');return;}
+  var el=document.getElementById('cdm');
+  var sndEl=document.getElementById('snd');
+  var snd=normNum((sndEl&&sndEl.value)||'');
+  if(snd.length<11)return el.innerHTML='<div class="err">اكتب الرقم اللي حوّلت منه</div>';
+  if(!FILE)return el.innerHTML='<div class="err">اختار صورة التحويل الأول</div>';
+  el.innerHTML='<div class="spin" style="padding:10px">بنرفع الصورة…</div>';
+  try{
+    var u=await sb.auth.getUser();
+    if(!u.data||!u.data.user)return el.innerHTML='<div class="err">لازم تدخل الأول</div>';
+    var uid=u.data.user.id;
+    var ext=(FILE.type&&FILE.type.indexOf('png')>=0)?'png':'jpg';
+    var path=uid+'/'+Date.now()+'.'+ext;
+    var up=await sb.storage.from('payment-proofs').upload(path,FILE,{contentType:FILE.type||'image/jpeg',upsert:false});
+    if(up.error)return el.innerHTML='<div class="err">'+m(up.error)+'</div>';
+    var r=await sb.rpc('submit_proof',{p_method:PAY[PICK].k,p_sender_number:snd,p_file_path:path});
+    if(r.error)return el.innerHTML='<div class="err">'+m(r.error)+'</div>';
+    FILE=null;screenSent();
+  }catch(e){el.innerHTML='<div class="err">حصل خطأ، جرب تاني</div>'}
+}
+function toggleSnd(){
+  var w=document.getElementById('sndwrap');
+  if(!w)return;
+  if(w.style.display==='none'){w.style.display='block';var i=document.getElementById('snd');if(i)i.focus();}
+  else{w.style.display='none';var l=document.getElementById('sndlb');var ph=(S.me&&S.me.user_metadata&&S.me.user_metadata.phone)||'';if(l)l.innerHTML='هتحوّل من رقمك <b dir="ltr">'+ph+'</b>';}
+}
+function copyNo(){
+  var t=(document.getElementById('payno')||{}).textContent||'';
+  try{navigator.clipboard.writeText(t.trim());}catch(e){}
+  var m=document.getElementById('cpmsg');
+  if(m){m.textContent='تم نسخ الرقم ✓';setTimeout(function(){m.textContent='دوس على الرقم عشان تنسخه'},1800);}
+}
+function screenSent(){
+  h('<div class="hdr" style="text-align:center;padding:40px 22px 36px"><div class="brand">تم الإرسال</div></div>'+
+  '<div class="wrap"><div class="card" style="text-align:center">'+
+  '<div style="font-size:46px;margin-bottom:10px">✅</div>'+
+  '<div style="font-size:18px;font-weight:700;margin-bottom:8px">وصلتنا صورة التحويل</div>'+
+  '<div style="font-size:14px;color:#7A8A8E;line-height:1.8">هنراجعها ونفعّل اشتراكك، وهيوصلك إشعار. تقدر ترجع للتطبيق عادي.</div>'+
+  '<button class="btn" style="margin-top:18px" onclick="go()">تمام</button>'+
+  '<button class="btn sec" onclick="screenSub()">رجوع للاشتراك</button>'+
+  '</div></div>');
+}
+async function useCode(){
+  var v=(document.getElementById('cd').value||'').trim();
+  var el=document.getElementById('cdm');
+  if(!v)return el.innerHTML='<div class="err">اكتب الكود</div>';
+  el.innerHTML='<div class="spin" style="padding:10px">بنتحقق…</div>';
+  var r=await sb.rpc('redeem_code',{p_code:v});
+  if(r.error)return el.innerHTML='<div class="err">'+m(r.error)+'</div>';
+  var q=await sb.rpc('my_subscription');S.sub=q.data||null;
+  screenHome();
+}
+function screenName(err){
+  var nm=(S.me&&S.me.user_metadata&&S.me.user_metadata.full_name)||'';
+  h('<div class="hdr" style="padding:24px 22px 26px"><div class="brand" style="font-size:24px">تعديل الاسم</div><div class="sub">الاسم اللي يظهر ليك وللإدارة</div></div>'+
+  '<div class="wrap"><div class="card">'+
+  '<label class="lbl">اسمك</label><input id="nm2" value="'+nm+'" placeholder="اكتب اسمك">'+
+  (err?'<div class="err">'+err+'</div>':'')+
+  '<button class="btn" onclick="saveName()">حفظ</button>'+
+  '<button class="btn sec" onclick="screenHome()">رجوع</button>'+
+  '</div></div>');
+}
+async function saveName(){
+  var v=(document.getElementById('nm2').value||'').trim();
+  if(!v)return screenName('اكتب الاسم');
+  h('<div class="spin">بنحفظ…</div>');
+  var r=await sb.rpc('set_my_name',{p_name:v});
+  if(r.error){
+    var u=await sb.auth.updateUser({data:{full_name:v}});
+    if(u.error)return screenName(m(r.error));
+  }
+  var g=await sb.auth.getUser();S.me=g.data&&g.data.user||S.me;
+  h('<div class="hdr" style="text-align:center;padding:40px 22px 36px"><div class="brand">تم</div></div>'+
+  '<div class="wrap"><div class="card" style="text-align:center">'+
+  '<div style="font-size:44px;margin-bottom:8px">✅</div>'+
+  '<div style="font-size:17px;font-weight:700;margin-bottom:6px">الاسم اتغير</div>'+
+  '<button class="btn" style="margin-top:16px" onclick="screenHome()">تمام</button></div></div>');
+}
+function screenPw(err){
+  h('<div class="hdr" style="padding:24px 22px 26px"><div class="brand" style="font-size:24px">تغيير كلمة السر</div><div class="sub">اختار كلمة سر جديدة</div></div>'+
+  '<div class="wrap"><div class="card">'+
+  '<label class="lbl">كلمة السر الجديدة</label><input id="np" type="password" placeholder="٦ حروف أو أرقام على الأقل">'+
+  '<label class="lbl" style="margin-top:14px">اكتبها تاني</label><input id="np2" type="password" placeholder="نفسها بالظبط">'+
+  (err?'<div class="err">'+err+'</div>':'')+
+  '<button class="btn" onclick="savePw()">حفظ</button>'+
+  '<button class="btn sec" onclick="screenHome()">رجوع</button>'+
+  '</div></div>');
+}
+async function savePw(){
+  var a=(document.getElementById('np').value||''),b=(document.getElementById('np2').value||'');
+  if(a.length<6)return screenPw('كلمة السر ٦ حروف على الأقل');
+  if(a!==b)return screenPw('الكلمتين مش زي بعض');
+  h('<div class="spin">بنحفظ…</div>');
+  var r=await sb.auth.updateUser({password:a});
+  if(r.error)return screenPw(m(r.error));
+  h('<div class="hdr" style="text-align:center;padding:40px 22px 36px"><div class="brand">تم</div></div>'+
+  '<div class="wrap"><div class="card" style="text-align:center">'+
+  '<div style="font-size:44px;margin-bottom:8px">✅</div>'+
+  '<div style="font-size:17px;font-weight:700;margin-bottom:6px">كلمة السر اتغيرت</div>'+
+  '<div style="font-size:14px;color:#7A8A8E;line-height:1.8">من هنا ورايح ادخل بيها.</div>'+
+  '<button class="btn" style="margin-top:16px" onclick="screenHome()">تمام</button></div></div>');
+}
+async function logout(){await sb.auth.signOut();S={sub:null,admin:false,me:null};screenLogin()}
+
+var T=[];
+async function screenAdmin(){
+  h('<div class="spin">بنجهز اللوحة…</div>');
+  var r=await sb.rpc('admin_list_teachers');
+  T=(r.data||[]);
+  var act=T.filter(function(t){return t.status==='active'}).length;
+  var soon=T.filter(function(t){return t.status==='active'&&t.expires_at&&(new Date(t.expires_at)-Date.now())<7*864e5}).length;
+  var rows=T.map(function(t,i){
+    var on=t.status==='active';
+    return '<div class="row"><div class="ic">'+((t.full_name||'م').trim().charAt(0))+'</div><div><div class="it">'+(t.full_name||'بدون اسم')+(t.is_admin?' · إدارة':'')+'</div><div class="is" dir="ltr">'+t.phone+'</div></div>'+
+    '<div class="tag '+(on?'ok':'no')+'">'+(on?'ينتهي '+fmt(t.expires_at):'مش مشترك')+'</div></div>'+
+    '<div style="display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap">'+
+    (on?'<button class="btn mini sec" onclick="setSub('+i+',\'stopped\')">إيقاف</button>':'<button class="btn mini" onclick="setSub('+i+',\'active\')">تفعيل ترم</button>')+
+    '<button class="btn mini sec" onclick="resetPw('+i+')">تصفير كلمة السر</button></div>';
+  }).join('')||'<div class="note">مفيش معلمين لسه</div>';
+  h('<div class="hdr" style="padding:22px 20px 24px"><div style="font-size:23px;font-weight:700;position:relative;z-index:2">لوحة التحكم</div><div class="sub">للإدارة</div></div>'+
+  '<div class="wrap">'+
+  '<div class="stats"><div class="st"><div class="n">'+ar(act)+'</div><div class="l">مشترك نشط</div></div><div class="st"><div class="n">'+ar(T.length)+'</div><div class="l">إجمالي المعلمين</div></div><div class="st"><div class="n">'+ar(soon)+'</div><div class="l">ينتهي قريب</div></div></div>'+
+  '<div class="tabs"><div class="tb on" onclick="tabA(0,this)">المشتركين</div><div class="tb" onclick="tabA(1,this)">الأكواد</div><div class="tb" onclick="tabA(2,this)">المدفوعات</div></div>'+
+  '<div id="t0"><div class="card">'+rows+'</div></div>'+
+  '<div id="t1" class="hide"><div class="card"><div style="font-size:15px;font-weight:700;margin-bottom:10px">اعمل أكواد جديدة</div>'+
+  '<input id="cnt" value="10" inputmode="numeric" maxlength="2" style="text-align:center;font-size:20px" dir="ltr">'+
+  '<button class="btn" onclick="genCodes()">اعمل الأكواد</button>'+
+  '<div id="cs" style="margin-top:14px"></div>'+
+  '<div class="note">الكود بيتفعّل مرة واحدة، ويفتح ترم كامل.</div></div></div>'+
+  '<button class="btn sec" onclick="logout()">خروج</button></div>');
+}
+
+async function loadProofs(){
+  var box=document.getElementById('prf'); if(!box)return;
+  box.innerHTML='<div class="spin">بنحمل…</div>';
+  var r=await sb.rpc('admin_list_proofs',{p_status:'pending'});
+  var L=(r.data||[]);
+  if(r.error){box.innerHTML='<div class="err">'+m(r.error)+'</div>';return}
+  if(!L.length){box.innerHTML='<div class="card"><div class="note" style="margin:0">مفيش تحويلات مستنية المراجعة.</div></div>';return}
+  var urls=await Promise.all(L.map(function(p){return sb.storage.from('payment-proofs').createSignedUrl(p.file_path,600)}));
+  var MN={vf:'فودافون كاش',et:'WE كاش',ea:'اتصالات كاش',or:'أورنج كاش',ip:'إنستاباي',ep:'إيزي باي'};
+  box.innerHTML=L.map(function(p,i){
+    var uu=(urls[i]&&urls[i].data&&urls[i].data.signedUrl)||'';
+    return '<div class="card">'+
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div class="ic">'+((p.full_name||'م').trim().charAt(0))+'</div><div><div class="it">'+(p.full_name||'بدون اسم')+'</div><div class="is" dir="ltr">'+p.phone+'</div></div></div>'+
+    (uu?'<img src="'+uu+'" style="width:100%;border-radius:14px;border:1px solid #E6F6F4;margin-bottom:10px">':'<div class="note">الصورة مش متاحة</div>')+
+    '<div class="note" style="margin:0 0 10px">'+(MN[p.method]||p.method)+' · من الرقم <span dir="ltr">'+(p.sender_number||'—')+'</span></div>'+
+    '<div style="display:flex;gap:8px"><button class="btn mini" style="flex:1" onclick="review(\''+p.id+'\',\'approved\')">تفعيل الاشتراك</button><button class="btn mini sec" style="flex:1" onclick="review(\''+p.id+'\',\'rejected\')">رفض</button></div></div>';
+  }).join('');
+}
+async function review(id,st){
+  var r=await sb.rpc('admin_review_proof',{p_id:id,p_status:st});
+  if(r.error)return alert(m(r.error));
+  loadProofs();
+}
+function tabA(i,el){[0,1].forEach(function(n){document.getElementById('t'+n).classList.add('hide')});document.getElementById('t'+i).classList.remove('hide');var ts=document.querySelectorAll('.tb');for(var j=0;j<ts.length;j++)ts[j].classList.remove('on');el.classList.add('on')}
+async function setSub(i,st){
+  var t=T[i];
+  var p={p_teacher_id:t.teacher_id,p_status:st};
+  if(st==='active')p.p_expires_at=new Date(Date.now()+120*864e5).toISOString();
+  var r=await sb.rpc('admin_set_subscription',p);
+  if(r.error)return alert(m(r.error));
+  screenAdmin();
+}
+async function resetPw(i){
+  var t=T[i];
+  if(!confirm('تعمل كلمة سر جديدة لـ '+(t.full_name||t.phone)+'؟'))return;
+  var r=await sb.rpc('admin_reset_password',{p_teacher_id:t.teacher_id});
+  if(r.error)return alert(m(r.error));
+  alert('كلمة السر الجديدة: '+r.data.password+'\n\nادّيها للمعلم، ومش هتظهر تاني.');
+}
+async function genCodes(){
+  var raw=String(document.getElementById('cnt').value||'').replace(/[^0-9]/g,'');
+  var n=parseInt(raw||'10',10);
+  var el=document.getElementById('cs');
+  if(!n||n<1){el.innerHTML='<div class="err">اكتب رقم من ١ لـ ٥٠</div>';return}
+  if(n>50){el.innerHTML='<div class="err">أقصى عدد ٥٠ كود في المرة</div>';return}
+  el.innerHTML='<div class="spin" style="padding:10px">بنعمل…</div>';
+  var r=await sb.rpc('admin_generate_codes',{p_count:n,p_term:'الترم الثاني 2026/2027',p_duration_days:120});
+  if(r.error)return el.innerHTML='<div class="err">'+m(r.error)+'</div>';
+  var list=(r.data||[]).map(function(c){return typeof c==='string'?c:(c.code||c)});
+  el.innerHTML=list.map(function(c){return '<span class="code">'+c+'</span>'}).join(' ')+'<div class="note">دول '+ar(list.length)+' كود جداد.</div>';
+}
+boot();
+</script></body></html>

@@ -1,0 +1,4 @@
+.surge/
+node_modules/
+*.bak_*
+_shot_*.html
